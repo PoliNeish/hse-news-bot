@@ -125,18 +125,27 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = (
-        "👋 Привет! Я бот для сокращения новостей!\n\n"
-        "Просто отправь мне ссылку на статью с сайта hse.ru,"
-        "и я покажу заголовок и главную картинку (если получится её достать)."
+        "👋 <b>Привет! Я бот для сокращения новостей!</b>\n\n"
+        "Просто отправь мне ссылку на статью с сайта hse.ru, "
+        "и я покажу заголовок и главную картинку (если получится её достать).\n\n"
+        "📌 <b>Пример ссылки:</b>\n"
+        "https://www.hse.ru/news/life/1089248104.html"
     )
 
-    # Открываем файл
-    with open('penguin-hello.gif', 'rb') as gif:
-        await update.message.reply_animation(
-            animation=gif,
-            caption=text,
-            parse_mode='HTML'
-        )
+    try:
+        # Открываем файл
+        with open('penguin-hello.gif', 'rb') as gif:
+            await update.message.reply_animation(
+                animation=gif,
+                caption=text,
+                parse_mode='HTML'
+            )
+    except FileNotFoundError:
+        # Если гифки нет, отправляем просто текст
+        await update.message.reply_text(text, parse_mode='HTML')
+    except Exception as e:
+        print(f"Ошибка отправки GIF: {e}")
+        await update.message.reply_text(text, parse_mode='HTML')
 
 
 async def handle_url(update: Update, context: ContextTypes.DEFAULT_TYPE):
